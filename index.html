@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPlanner - Montador de Treinos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="capa" id="inicio">
+        <nav class="barra-topo" aria-label="Menu principal">
+            <a class="logo" href="#inicio">Fit<span>Planner</span></a>
+            <div class="menu">
+                <a href="#montador">Montador</a>
+                <a href="#preview">Resumo</a>
+                <a href="#dicas">Dicas</a>
+            </div>
+            <button class="botao-nav" type="button" data-acao="imprimir">Salvar PDF</button>
+        </nav>
+
+        <div class="conteudo-capa">
+            <div class="chamada">
+                <p class="destaque">Crie ate 5 treinos</p>
+                <h1>MONTE SEU <span class="verde">TREINO IDEAL</span></h1>
+                <p>Organize grupos musculares, exercicios, series e observacoes em uma ficha pronta para imprimir ou salvar em PDF.</p>
+                <div class="botoes">
+                    <a class="botao-primario" href="#montador">Comecar agora</a>
+                    <button class="botao-secundario" type="button" data-acao="imprimir">Salvar PDF</button>
+                </div>
+            </div>
+            <div class="painel-capa" aria-label="Resumo rapido">
+                <div>
+                    <span class="metrica" id="totalExercicios">0</span>
+                    <small>exercicios no plano</small>
+                </div>
+                <div>
+                    <span class="metrica" id="totalTreinos">0/5</span>
+                    <small>treinos criados</small>
+                </div>
+                <div>
+                    <span class="metrica" id="nomeTreinoAtivo">Nenhum</span>
+                    <small>selecionado agora</small>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="secao-montador" id="montador">
+            <div class="cabecalho-secao">
+                <p class="destaque">Montador</p>
+                <h2>Ficha de treino</h2>
+                <p>Adicione os treinos conforme precisar, ate chegar no limite de A a E. Os dados ficam salvos no navegador deste computador.</p>
+            </div>
+
+            <div class="controle-treinos">
+                <div class="abas-treino" id="abasTreino" role="tablist" aria-label="Divisoes de treino"></div>
+                <button class="botao-secundario" type="button" id="adicionarTreino">Adicionar treino</button>
+            </div>
+
+            <div class="grade-montador">
+                <form class="formulario-exercicio" id="formularioExercicio">
+                    <div class="titulo-formulario">
+                        <h3 id="tituloFormulario">Adicione um treino</h3>
+                        <span id="contadorExercicios">0 exercicios</span>
+                    </div>
+
+                    <label>
+                        Grupo muscular
+                        <select id="grupoMuscular" required>
+                            <option value="Peito">Peito</option>
+                            <option value="Costas">Costas</option>
+                            <option value="Pernas">Pernas</option>
+                            <option value="Ombros">Ombros</option>
+                            <option value="Biceps">Biceps</option>
+                            <option value="Triceps">Triceps</option>
+                            <option value="Abdomen">Abdomen</option>
+                            <option value="Gluteos">Gluteos</option>
+                            <option value="Cardio">Cardio</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Exercicio
+                        <input id="nomeExercicio" type="text" placeholder="Ex: Supino reto" required>
+                    </label>
+
+                    <div class="linha-formulario">
+                        <label>
+                            Series
+                            <input id="series" type="number" min="1" max="20" value="3" required>
+                        </label>
+                        <label>
+                            Repeticoes
+                            <input id="repeticoes" type="text" placeholder="10-12" value="10-12" required>
+                        </label>
+                    </div>
+
+                    <div class="linha-formulario">
+                        <label>
+                            Carga
+                            <input id="carga" type="text" placeholder="Ex: 30 kg">
+                        </label>
+                        <label>
+                            Descanso
+                            <input id="descanso" type="text" placeholder="60s" value="60s">
+                        </label>
+                    </div>
+
+                    <label>
+                        Observacoes
+                        <textarea id="observacoes" rows="3" placeholder="Ex: controlar a descida, sem roubar movimento"></textarea>
+                    </label>
+
+                    <div class="acoes-formulario">
+                        <button class="botao-primario" type="submit">Adicionar exercicio</button>
+                        <button class="botao-discreto" type="button" id="limparTreino">Limpar treino atual</button>
+                    </div>
+                </form>
+
+                <section class="lista-treino" aria-live="polite">
+                    <div class="cabecalho-lista">
+                        <div>
+                            <p class="destaque">Treino selecionado</p>
+                            <h3 id="tituloLista">Nenhum treino</h3>
+                        </div>
+                        <button class="botao-secundario compacto" type="button" data-acao="imprimir">Salvar PDF</button>
+                    </div>
+                    <div id="listaExercicios" class="lista-exercicios"></div>
+                </section>
+            </div>
+        </section>
+
+        <section class="secao-preview" id="preview">
+            <div class="cabecalho-secao">
+                <p class="destaque">Resumo para PDF</p>
+                <h2>Plano completo</h2>
+            </div>
+            <div class="folha-pdf" id="folhaPdf"></div>
+        </section>
+
+        <section class="secao-dicas" id="dicas">
+            <div class="dica">
+                <h3>Como usar</h3>
+                <p>Clique em adicionar treino para criar A, depois B, C, D e E conforme precisar. Depois clique em salvar PDF e escolha "Salvar como PDF" na janela de impressao.</p>
+            </div>
+            <div class="dica">
+                <h3>Sugestao</h3>
+                <p>Use os campos de carga e observacoes para acompanhar evolucao semanal sem precisar criar uma nova ficha do zero.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js" defer></script>
+</body>
+</html>

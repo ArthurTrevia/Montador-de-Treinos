@@ -1,0 +1,626 @@
+:root {
+    --fundo: #07110d;
+    --painel: #101713;
+    --painel-dois: #17211b;
+    --linha: rgba(255, 255, 255, .12);
+    --texto: #f4f7f5;
+    --texto-suave: #b7c1bb;
+    --verde: #91f21f;
+    --amarelo: #ffcf5a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.capa {
+    min-height: 94vh;
+    background:
+        linear-gradient(90deg, rgba(7, 17, 13, .94), rgba(7, 17, 13, .62)),
+        url('./img/academia.png');
+    background-size: cover;
+    background-position: center;
+    padding: 20px 5% 56px;
+}
+
+.barra-topo {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 22px;
+    padding: 16px 20px;
+    background: rgba(8, 12, 10, .78);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+}
+
+.logo {
+    color: var(--texto);
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo span,
+.verde {
+    color: var(--verde);
+}
+
+.menu {
+    display: flex;
+    gap: 24px;
+}
+
+.menu a {
+    color: var(--texto-suave);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.menu a:hover {
+    color: var(--verde);
+}
+
+.botao-nav,
+.botao-primario,
+.botao-secundario,
+.botao-discreto {
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .2s ease, background .2s ease, border-color .2s ease;
+}
+
+.botao-nav,
+.botao-primario {
+    background: var(--verde);
+    color: #07110d;
+    padding: 13px 22px;
+}
+
+.botao-secundario,
+.botao-discreto {
+    background: rgba(255, 255, 255, .05);
+    color: var(--texto);
+    border: 1px solid var(--linha);
+    padding: 13px 22px;
+}
+
+.botao-discreto {
+    color: var(--texto-suave);
+}
+
+.compacto {
+    padding: 10px 16px;
+}
+
+.botao-nav:hover,
+.botao-primario:hover,
+.botao-secundario:hover,
+.botao-discreto:hover {
+    transform: translateY(-1px);
+}
+
+.conteudo-capa {
+    max-width: 1180px;
+    min-height: calc(94vh - 92px);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) 360px;
+    align-items: center;
+    gap: 36px;
+}
+
+.chamada {
+    max-width: 720px;
+}
+
+.destaque {
+    color: var(--verde);
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+.chamada h1 {
+    margin: 12px 0 20px;
+    font-size: clamp(3.4rem, 8vw, 6.8rem);
+    line-height: .96;
+    font-weight: 800;
+    max-width: 760px;
+}
+
+.chamada p:not(.destaque) {
+    color: var(--texto-suave);
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    line-height: 1.7;
+    max-width: 660px;
+}
+
+.botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.painel-capa {
+    display: grid;
+    gap: 14px;
+    background: rgba(12, 19, 15, .84);
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.painel-capa div {
+    padding: 18px;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+}
+
+.metrica {
+    display: block;
+    color: var(--verde);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.painel-capa small {
+    color: var(--texto-suave);
+}
+
+main {
+    background:
+        linear-gradient(180deg, rgba(145, 242, 31, .04), transparent 330px),
+        #08100c;
+}
+
+.secao-montador,
+.secao-preview,
+.secao-dicas {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 76px 5%;
+}
+
+.cabecalho-secao {
+    margin-bottom: 26px;
+}
+
+.cabecalho-secao h2 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.05;
+    margin: 6px 0 10px;
+}
+
+.cabecalho-secao p:not(.destaque) {
+    color: var(--texto-suave);
+    max-width: 760px;
+    line-height: 1.7;
+}
+
+.controle-treinos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.abas-treino {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(52px, 1fr));
+    gap: 10px;
+}
+
+.aba {
+    min-height: 52px;
+    color: var(--texto);
+    background: var(--painel);
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.aba.ativo {
+    background: var(--verde);
+    color: #07110d;
+    border-color: var(--verde);
+}
+
+.formulario-exercicio.bloqueado {
+    opacity: .62;
+}
+
+.grade-montador {
+    display: grid;
+    grid-template-columns: 420px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.formulario-exercicio,
+.lista-treino,
+.dica {
+    background: var(--painel);
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+}
+
+.formulario-exercicio {
+    display: grid;
+    gap: 16px;
+    padding: 20px;
+}
+
+.titulo-formulario,
+.cabecalho-lista {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.titulo-formulario h3,
+.cabecalho-lista h3,
+.dica h3 {
+    font-size: 1.35rem;
+}
+
+.titulo-formulario span {
+    color: var(--amarelo);
+    font-size: .86rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+label {
+    display: grid;
+    gap: 7px;
+    color: var(--texto-suave);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    color: var(--texto);
+    background: #0b130f;
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    outline: 0;
+    padding: 12px 13px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(145, 242, 31, .12);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled,
+button:disabled {
+    cursor: not-allowed;
+    opacity: .58;
+}
+
+.linha-formulario {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.acoes-formulario {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.lista-treino {
+    min-height: 520px;
+    padding: 20px;
+}
+
+.lista-exercicios {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.cartao-exercicio {
+    display: grid;
+    gap: 12px;
+    background: var(--painel-dois);
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.musculo {
+    display: inline-flex;
+    width: fit-content;
+    margin-bottom: 6px;
+    color: #07110d;
+    background: var(--verde);
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: .75rem;
+    font-weight: 800;
+}
+
+.cartao-exercicio h4 {
+    font-size: 1.2rem;
+}
+
+.cartao-exercicio p {
+    color: var(--texto-suave);
+    line-height: 1.6;
+}
+
+.detalhes-exercicio {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.detalhes-exercicio span {
+    color: var(--texto-suave);
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid var(--linha);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: .82rem;
+}
+
+.acoes-cartao {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.acoes-cartao button {
+    min-width: 42px;
+    color: var(--texto);
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    padding: 8px 11px;
+    cursor: pointer;
+}
+
+.vazio {
+    color: var(--texto-suave);
+    border: 1px dashed var(--linha);
+    border-radius: 8px;
+    padding: 28px;
+    text-align: center;
+}
+
+.secao-preview {
+    padding-top: 18px;
+}
+
+.folha-pdf {
+    display: grid;
+    gap: 18px;
+}
+
+.bloco-resumo {
+    overflow: hidden;
+    background: #fff;
+    color: #111;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, .16);
+}
+
+.bloco-resumo h3 {
+    color: #07110d;
+    background: var(--verde);
+    padding: 14px 16px;
+}
+
+.sem-treino-pdf {
+    color: #111;
+    background: #fff;
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid #d7ddd9;
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+    font-size: .88rem;
+}
+
+th {
+    background: #edf3ef;
+}
+
+.secao-dicas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding-top: 18px;
+}
+
+.dica {
+    padding: 24px;
+}
+
+.dica p {
+    color: var(--texto-suave);
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+@media (max-width: 940px) {
+    .menu {
+        display: none;
+    }
+
+    .conteudo-capa,
+    .grade-montador,
+    .controle-treinos,
+    .secao-dicas {
+        grid-template-columns: 1fr;
+    }
+
+    .conteudo-capa {
+        padding-top: 64px;
+    }
+
+    .painel-capa {
+        max-width: 520px;
+    }
+
+    .lista-treino {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 620px) {
+    .capa {
+        padding-inline: 4%;
+    }
+
+    .barra-topo {
+        padding: 12px;
+    }
+
+    .botao-nav {
+        display: none;
+    }
+
+    .chamada h1 {
+        font-size: clamp(2.8rem, 16vw, 4.2rem);
+    }
+
+    .botoes,
+    .linha-formulario,
+    .titulo-formulario,
+    .cabecalho-lista {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .botao-primario,
+    .botao-secundario,
+    .botao-discreto {
+        width: 100%;
+        text-align: center;
+    }
+
+    th,
+    td {
+        font-size: .72rem;
+        padding: 7px;
+    }
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    body {
+        background: #fff;
+        color: #111;
+    }
+
+    .capa,
+    .secao-montador,
+    .secao-dicas,
+    .cabecalho-secao,
+    .secao-preview > .cabecalho-secao {
+        display: none !important;
+    }
+
+    main,
+    .secao-preview {
+        display: block;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        background: #fff;
+    }
+
+    .folha-pdf {
+        display: block;
+    }
+
+    .bloco-resumo {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 0;
+        border-radius: 0;
+        margin-bottom: 16px;
+    }
+
+    .bloco-resumo h3 {
+        background: #e7f8d6 !important;
+        color: #111;
+        border: 1px solid #111;
+        border-bottom: 0;
+    }
+
+    th,
+    td {
+        border-color: #111;
+        color: #111;
+    }
+}
